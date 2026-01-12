@@ -1,0 +1,573 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Define all blog posts
+const allBlogs = [
+  {
+    slug: 'can-you-buy-no-918-curtains-from-the-manufacturer',
+    title: 'Can You Buy No 918 Curtains from the Manufacturer?',
+    date: 'January 11, 2026',
+    category: 'Manufacturer Information',
+    image: 'https://res.cloudinary.com/dfcq7iwma/image/upload/v1768129110/bb73e2e867ce6de4348527bf0a66d31c.w3000.h600._CR0_0_3000_600_SX1500__l5mbwi.jpg',
+    excerpt: 'When it comes to sourcing high-quality curtains directly from manufacturers, many consumers and businesses wonder about the availability of specific curtain styles like No 918 curtains.'
+  },
+  {
+    slug: 'how-much-does-it-cost-to-manufacture-a-shower-curtain',
+    title: 'How Much Does It Cost to Manufacture a Shower Curtain?',
+    date: 'January 10, 2026',
+    category: 'Cost Analysis',
+    image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_webp/ali2/kf/H5277dedbd2d240dfa202c7b7c5e2e27bb.jpg',
+    excerpt: 'Understanding the manufacturing costs of shower curtains is essential for businesses looking to source products or launch their own line.'
+  },
+  {
+    slug: 'how-to-find-curtain-manufacturer',
+    title: 'How to Find a Reliable Curtain Manufacturer',
+    date: 'January 9, 2026',
+    category: 'Manufacturer Information',
+    image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_webp/ali2/kf/H3c9f466056cf401faa1f78d999af8f37o.jpg',
+    excerpt: 'Finding the right curtain manufacturer is crucial for businesses looking to source high-quality products at competitive prices.'
+  },
+  {
+    slug: 'what-country-manufactures-curtains',
+    title: 'What Country Manufactures the Most Curtains?',
+    date: 'January 8, 2026',
+    category: 'Industry Insights',
+    image: 'https://res.cloudinary.com/dfcq7iwma/image/upload/v1768129110/bb73e2e867ce6de4348527bf0a66d31c.w3000.h600._CR0_0_3000_600_SX1500__l5mbwi.jpg',
+    excerpt: 'The global curtain manufacturing industry is dominated by several key countries known for their textile expertise and production capabilities.'
+  },
+  {
+    slug: 'seattle-curtain-manufacture-company-move',
+    title: 'When Did Seattle Curtain Manufacture Company Move to Mill Creek?',
+    date: 'January 7, 2026',
+    category: 'Company History',
+    image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_webp/ali2/kf/H2d2a5fd65e6e41c2b22a3b9d8ebc09e2l.jpg',
+    excerpt: 'The relocation of Seattle Curtain Manufacture Company to Mill Creek marked a significant milestone in the company\'s history.'
+  },
+  {
+    slug: 'where-are-sun-zero-spencer-thermal-lined-curtain-panel-manufactured',
+    title: 'Where Are Sun Zero Spencer Thermal Lined Curtain Panels Manufactured?',
+    date: 'January 6, 2026',
+    category: 'Product Information',
+    image: 'https://res.cloudinary.com/dfcq7iwma/image/upload/v1768129110/bb73e2e867ce6de4348527bf0a66d31c.w3000.h600._CR0_0_3000_600_SX1500__l5mbwi.jpg',
+    excerpt: 'Sun Zero is a popular brand known for its energy-efficient window treatments, including the Spencer Thermal Lined Curtain Panels.'
+  },
+  {
+    slug: 'where-to-get-curtains-for-manufactured-homes',
+    title: 'Where to Get Curtains for Manufactured Homes',
+    date: 'January 5, 2026',
+    category: 'Product Recommendations',
+    image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_webp/ali2/kf/H5277dedbd2d240dfa202c7b7c5e2e27bb.jpg',
+    excerpt: 'Manufactured homes often require specialized window treatments due to their unique window sizes and configurations.'
+  },
+  {
+    slug: 'who-is-the-manufacturer-of-nicole-miller-home-curtains',
+    title: 'Who Is the Manufacturer of Nicole Miller Home Curtains?',
+    date: 'January 4, 2026',
+    category: 'Product Information',
+    image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_webp/ali2/kf/H3c9f466056cf401faa1f78d999af8f37o.jpg',
+    excerpt: 'Nicole Miller is a well-known fashion designer who has extended her brand into home textiles, including curtains.'
+  },
+  {
+    slug: 'who-manufactures-hookless-shower-curtains',
+    title: 'Who Manufactures Hookless Shower Curtains?',
+    date: 'January 3, 2026',
+    category: 'Product Information',
+    image: 'https://res.cloudinary.com/dfcq7iwma/image/upload/v1768129110/bb73e2e867ce6de4348527bf0a66d31c.w3000.h600._CR0_0_3000_600_SX1500__l5mbwi.jpg',
+    excerpt: 'Hookless shower curtains have gained popularity for their convenience and ease of use.'
+  },
+  {
+    slug: 'who-manufactures-panatron-air-curtain',
+    title: 'Who Manufactures Panatron Air Curtain?',
+    date: 'January 2, 2026',
+    category: 'Product Information',
+    image: 'https://res.cloudinary.com/dcfcz3rvj/image/upload/f_webp/ali2/kf/H2d2a5fd65e6e41c2b22a3b9d8ebc09e2l.jpg',
+    excerpt: 'Panatron air curtains are known for their efficiency and reliability in commercial and industrial settings.'
+  },
+  {
+    slug: 'who-manufactures-shower-curtain-liners',
+    title: 'Who Manufactures Shower Curtain Liners?',
+    date: 'January 1, 2026',
+    category: 'Product Information',
+    image: 'https://res.cloudinary.com/dfcq7iwma/image/upload/v1768129110/bb73e2e867ce6de4348527bf0a66d31c.w3000.h600._CR0_0_3000_600_SX1500__l5mbwi.jpg',
+    excerpt: 'Shower curtain liners are an essential component of any bathroom, providing protection against water damage.'
+  }
+];
+
+// Pagination logic
+const postsPerPage = 6;
+const currentPage = parseInt(Astro.url.searchParams.get('page') || '1');
+const totalPages = Math.ceil(allBlogs.length / postsPerPage);
+const startIndex = (currentPage - 1) * postsPerPage;
+const endIndex = startIndex + postsPerPage;
+const blogs = allBlogs.slice(startIndex, endIndex);
+---
+
+<Layout>
+  <main class="blogs-page">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-image">
+        <img src="https://res.cloudinary.com/dfcq7iwma/image/upload/v1768129110/bb73e2e867ce6de4348527bf0a66d31c.w3000.h600._CR0_0_3000_600_SX1500__l5mbwi.jpg" alt="ELKCA Curtains Blogs" />
+      </div>
+      <div class="hero-content">
+        <h1>Our Blog</h1>
+        <p>Latest Insights and Trends in Home Textiles</p>
+      </div>
+    </section>
+
+    <!-- Blogs Section -->
+    <section class="blogs-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Latest Articles</h2>
+          <p>Explore our blog for expert tips, design inspiration, and industry news related to home textiles and window treatments.</p>
+        </div>
+
+        <div class="blogs-grid">
+          {blogs.map((blog) => (
+            <div class="blog-card" key={blog.slug}>
+              <div class="blog-image">
+                <img src={blog.image} alt={blog.title} />
+              </div>
+              <div class="blog-info">
+                <div class="blog-meta">
+                  <span class="blog-date">{blog.date}</span>
+                  <span class="blog-category">{blog.category}</span>
+                </div>
+                <h3>{blog.title}</h3>
+                <p>{blog.excerpt}</p>
+                <a href={`/blog/${blog.slug}`} class="blog-button">Read More</a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Pagination -->
+        {totalPages > 1 && (
+          <div class="pagination">
+            <a 
+              href={`?page=${Math.max(1, currentPage - 1)}`} 
+              class="pagination-button" 
+              aria-disabled={currentPage === 1}
+            >
+              Previous
+            </a>
+            
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+              <a 
+                key={page}
+                href={`?page=${page}`} 
+                class={`pagination-button ${currentPage === page ? 'active' : ''}`}
+              >
+                {page}
+              </a>
+            ))}
+            
+            <a 
+              href={`?page=${Math.min(totalPages, currentPage + 1)}`} 
+              class="pagination-button" 
+              aria-disabled={currentPage === totalPages}
+            >
+              Next
+            </a>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-content">
+          <h2>Stay Updated</h2>
+          <p>Subscribe to our newsletter for the latest blog posts, product updates, and exclusive offers.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your email address" required />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .blogs-page {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+    height: 50vh;
+    min-height: 350px;
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 2rem 3rem;
+    border-radius: 8px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+  }
+
+  .hero-content p {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Section Header */
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+
+  .section-header p {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* Blogs Section */
+  .blogs-section {
+    padding: 5rem 0;
+    background-color: #f8f9fa;
+  }
+
+  .blogs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    align-items: stretch;
+  }
+
+  /* Blog Card */
+  .blog-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+  }
+
+  .blog-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+  }
+
+  .blog-info {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .blog-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: #666;
+  }
+
+  .blog-date {
+    font-weight: 500;
+  }
+
+  .blog-category {
+    background-color: #e3f2fd;
+    color: #1976d2;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+  }
+
+  .blog-info h3 {
+    font-size: 1.35rem;
+    color: #2c3e50;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+
+  .blog-info p {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+  }
+
+  .blog-button {
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    align-self: flex-start;
+  }
+
+  .blog-button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+  }
+
+  /* Newsletter Section */
+  .newsletter-section {
+    padding: 4rem 0;
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+  }
+
+  .newsletter-content h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  .newsletter-content p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .newsletter-form {
+    display: flex;
+    gap: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    min-width: 250px;
+    padding: 0.875rem 1.25rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+
+  .newsletter-form button {
+    background-color: #007bff;
+    color: white;
+    padding: 0.875rem 2rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .newsletter-form button:hover {
+    background-color: #0056b3;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    /* Hero Section */
+    .hero-section {
+      height: 40vh;
+      min-height: 280px;
+    }
+
+    .hero-content {
+      padding: 1.5rem 2rem;
+    }
+
+    .hero-content h1 {
+      font-size: 2rem;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+    }
+
+    /* Section Header */
+    .section-header h2 {
+      font-size: 1.75rem;
+    }
+
+    /* Blogs Section */
+    .blogs-section {
+      padding: 3rem 0;
+    }
+
+    .blogs-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    /* Newsletter Section */
+    .newsletter-section {
+      padding: 3rem 0;
+    }
+
+    .newsletter-content h2 {
+      font-size: 1.75rem;
+    }
+
+    .newsletter-form {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .newsletter-form input {
+      min-width: auto;
+      width: 100%;
+      max-width: 400px;
+    }
+  }
+
+  /* Pagination */
+  .pagination {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .pagination-button {
+    display: inline-block;
+    background: white;
+    color: #007bff;
+    padding: 0.75rem 1.25rem;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid #007bff;
+  }
+
+  .pagination-button:hover {
+    background: #007bff;
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .pagination-button.active {
+    background: #007bff;
+    color: white;
+    font-weight: 600;
+  }
+
+  .pagination-button[aria-disabled="true"] {
+    background: #f8f9fa;
+    color: #6c757d;
+    border-color: #dee2e6;
+    cursor: not-allowed;
+  }
+
+  .pagination-button[aria-disabled="true"]:hover {
+    background: #f8f9fa;
+    color: #6c757d;
+    transform: none;
+  }
+
+  @media (max-width: 480px) {
+    /* Hero Section */
+    .hero-content {
+      padding: 1rem 1.5rem;
+    }
+
+    .hero-content h1 {
+      font-size: 1.75rem;
+    }
+
+    .hero-content p {
+      font-size: 1rem;
+    }
+
+    /* Container */
+    .container {
+      padding: 0 15px;
+    }
+
+    /* Blogs Section */
+    .blogs-section {
+      padding: 2.5rem 0;
+    }
+
+    .blog-info {
+      padding: 1.25rem;
+    }
+
+    .blog-info h3 {
+      font-size: 1.25rem;
+    }
+
+    /* Pagination */
+    .pagination {
+      gap: 0.25rem;
+      margin-top: 2rem;
+    }
+
+    .pagination-button {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    /* Newsletter Section */
+    .newsletter-section {
+      padding: 2.5rem 0;
+    }
+
+    .newsletter-form input,
+    .newsletter-form button {
+      padding: 0.75rem 1rem;
+    }
+  }
+</style>

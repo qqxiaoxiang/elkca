@@ -1,0 +1,388 @@
+---
+import Layout from '../layouts/Layout.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+---
+
+<Layout>
+  <main class="contact-page">
+    <!-- Hero Section -->
+    <section class="hero-section" style="background-image: url('https://res.cloudinary.com/dfcq7iwma/image/upload/v1768129110/bb73e2e867ce6de4348527bf0a66d31c.w3000.h600._CR0_0_3000_600_SX1500__l5mbwi.jpg')">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Contact Us</h1>
+        <p>Get in Touch for Your Custom Curtain Solutions</p>
+      </div>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section class="contact-info-section">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Contact Details -->
+          <div class="contact-details">
+            <h2>Contact Information</h2>
+            <p>We'd love to hear from you! Whether you're interested in our products, have questions about customization, or want to discuss a partnership, our team is ready to assist you.</p>
+            
+            <div class="contact-item">
+              <div class="contact-icon">👤</div>
+              <div class="contact-text">
+                <h3>Factory Manager</h3>
+                <p>Bob</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">📱</div>
+              <div class="contact-text">
+                <h3>WhatsApp</h3>
+                <p><a href="https://wa.me/8618477468950" target="_blank">+86 184 7746 8950</a></p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">📧</div>
+              <div class="contact-text">
+                <h3>Email</h3>
+                <p><a href="mailto:ailujiaxiang@gmail.com">ailujiaxiang@gmail.com</a></p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">🏭</div>
+              <div class="contact-text">
+                <h3>Factory Location</h3>
+                <p>ELKCA Curtains Manufacturing Facility</p>
+                <p>Welcome to visit our factory!</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Contact Form -->
+          <div class="contact-form-container">
+            <h2>Send Us an Inquiry</h2>
+            <p>Have a question or want to discuss custom curtain designs? Fill out the form below and we'll get back to you shortly.</p>
+            
+            <!-- Inquiry Form Component -->
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+              <InquiryForm showModal={false} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Custom Section -->
+    <section class="custom-section">
+      <div class="container">
+        <div class="custom-content">
+          <h2>Custom Curtain Solutions</h2>
+          <p>Looking for something unique? We specialize in creating custom curtain designs tailored to your specific needs. Whether you have a particular fabric, pattern, or size in mind, our team of expert designers and craftsmen will work with you to bring your vision to life.</p>
+          <p>Contact us today to discuss your custom curtain requirements and let us create the perfect window treatments for your space!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .contact-page {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+    height: 50vh;
+    min-height: 350px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    color: white;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 2rem 3rem;
+    border-radius: 8px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+  }
+
+  .hero-content p {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Contact Info Section */
+  .contact-info-section {
+    padding: 5rem 0;
+    background-color: #f8f9fa;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  /* Contact Details */
+  .contact-details h2 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+
+  .contact-details p {
+    font-size: 1.05rem;
+    color: #555;
+    margin-bottom: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1.75rem;
+    gap: 1.25rem;
+  }
+
+  .contact-icon {
+    font-size: 1.8rem;
+    color: #007bff;
+    margin-top: 0.25rem;
+  }
+
+  .contact-text h3 {
+    font-size: 1.15rem;
+    color: #2c3e50;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+
+  .contact-text p {
+    font-size: 1rem;
+    color: #555;
+    margin: 0;
+  }
+
+  .contact-text a {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .contact-text a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+  }
+
+  /* Contact Form */
+  .contact-form-container {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+  }
+
+  .contact-form-container h2 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  .contact-form-container p {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 2rem;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .form-group label {
+    font-weight: 500;
+    color: #333;
+    font-size: 0.95rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 0.875rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+  }
+
+  .submit-button {
+    background-color: #007bff;
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 10px rgba(0, 123, 255, 0.3);
+  }
+
+  .submit-button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+  }
+
+  /* Custom Section */
+  .custom-section {
+    padding: 4rem 0;
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+  }
+
+  .custom-content h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+
+  .custom-content p {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
+    opacity: 0.95;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    /* Hero Section */
+    .hero-section {
+      height: 40vh;
+      min-height: 280px;
+    }
+
+    .hero-content {
+      padding: 1.5rem 2rem;
+    }
+
+    .hero-content h1 {
+      font-size: 2rem;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+    }
+
+    /* Contact Info Section */
+    .contact-info-section {
+      padding: 3rem 0;
+    }
+
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .contact-form-container {
+      padding: 2rem;
+    }
+
+    /* Section Headers */
+    .contact-details h2,
+    .contact-form-container h2,
+    .custom-content h2 {
+      font-size: 1.75rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    /* Hero Section */
+    .hero-content {
+      padding: 1rem 1.5rem;
+    }
+
+    .hero-content h1 {
+      font-size: 1.75rem;
+    }
+
+    .hero-content p {
+      font-size: 1rem;
+    }
+
+    /* Container */
+    .container {
+      padding: 0 15px;
+    }
+
+    /* Contact Info Section */
+    .contact-info-section {
+      padding: 2.5rem 0;
+    }
+
+    .contact-form-container {
+      padding: 1.5rem;
+    }
+
+    /* Form Elements */
+    .form-group input,
+    .form-group textarea {
+      padding: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    /* Custom Section */
+    .custom-section {
+      padding: 3rem 0;
+    }
+  }
+</style>

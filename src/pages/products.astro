@@ -1,0 +1,498 @@
+---
+import Layout from '../layouts/Layout.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+
+// Product data
+const products = [
+  {
+    id: 'vertical-polyester-plain',
+    title: 'Vertical Polyester Plain Window Curtains',
+    image: 'https://s.alicdn.com/@sc04/kf/H315c6a4c1c1242ecb129b44beb213932P.jpg?avif=close&webp=close',
+    description: 'Wholesale Factory Vertical Polyester Plain Window Curtains, perfect for home and commercial use.',
+    features: ['Polyester material', 'Plain design', 'Vertical style', 'Customizable sizes']
+  },
+  {
+    id: 'solid-plain-manual',
+    title: '2024 Hot Selling Solid Plain Manual Curtains',
+    image: 'https://s.alicdn.com/@sc04/kf/He7b021c2d34345e6b345655ba9db7b80I.jpg?avif=close&webp=close',
+    description: '2024 Hot Selling Solid Plain Manual Curtains, available in various colors and sizes.',
+    features: ['Solid plain design', 'Manual operation', 'Multiple colors', 'Durable fabric']
+  },
+  {
+    id: 'easy-install-simple',
+    title: 'Wholesale Easy Install Simple Plain 100% Polyester Curtains',
+    image: 'https://s.alicdn.com/@sc04/kf/H397d78bd26c14c06868ecaeafd94b3afV.jpg?avif=close&webp=close',
+    description: 'Easy to install simple plain curtains made from 100% polyester, ideal for modern homes.',
+    features: ['100% polyester', 'Easy installation', 'Simple design', 'Machine washable']
+  },
+  {
+    id: 'high-quality-home',
+    title: 'Diverse Styles of High-Quality Home Curtains',
+    image: 'https://s.alicdn.com/@sc04/kf/H239e4efb2b4d43ebbe135d65294b4b541.jpg?avif=close&webp=close',
+    description: 'High-quality home curtains in diverse styles, perfect for any interior design.',
+    features: ['Diverse styles', 'High-quality material', 'Customizable', 'Energy efficient']
+  },
+  {
+    id: 'modern-yellow-elk',
+    title: 'Modern Yellow Elk Stripe Printing Style Curtains',
+    image: 'https://s.alicdn.com/@sc04/kf/H4b5b6eba45404bc89cc4edba6556e8ddb.jpg?avif=close&webp=close',
+    description: 'Modern yellow elk stripe printing style curtains, adding a touch of elegance to any room.',
+    features: ['Stripe printing', 'Yellow elk design', 'Modern style', 'Soft texture']
+  },
+  {
+    id: 'new-design-living-room',
+    title: 'New Design Curtains Modern Living Room',
+    image: 'https://s.alicdn.com/@sc04/kf/Heff5f26cfe8e46fbb9fb7fa26ca8e456j.png?avif=close&webp=close',
+    description: 'New design modern living room curtains, combining style and functionality.',
+    features: ['Modern design', 'Living room suitable', 'Light control', 'Privacy protection']
+  },
+  {
+    id: 'grommet-hotel-bedroom',
+    title: 'Wholesale Grommet Hotel Bedroom Living Room Curtains',
+    image: 'https://s.alicdn.com/@sc04/kf/Haf9e402f6f94456ab34e4733db063cb0F.jpg?avif=close&webp=close',
+    description: 'Wholesale grommet curtains ideal for hotels, bedrooms, and living rooms.',
+    features: ['Grommet top', 'Hotel quality', 'Versatile use', 'Noise reduction']
+  }
+];
+---
+
+<Layout title="Our Products - Elkca Curtains" description="Browse our wide range of high-quality curtains. We are a factory specializing in custom and bulk curtain production.">
+  <main class="products-page">
+    <!-- Hero Section -->
+    <section class="hero-section" style="background-image: url('https://res.cloudinary.com/dfcq7iwma/image/upload/v1768129110/bb73e2e867ce6de4348527bf0a66d31c.w3000.h600._CR0_0_3000_600_SX1500__l5mbwi.jpg')">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Our Products</h1>
+        <p>High-Quality Curtains for Every Space</p>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Explore Our Curtain Collection</h2>
+          <p>We offer a wide range of high-quality curtains for home and commercial use. All products are customizable and available for bulk purchase.</p>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid">
+          {products.map(product => (
+            <div class="product-card" key={product.id}>
+              <div class="product-image">
+                <a href={`/product/${product.id}`}>
+                  <img src={product.image} alt={product.title} />
+                </a>
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">
+                  <a href={`/product/${product.id}`}>{product.title}</a>
+                </h3>
+                <p class="product-description">{product.description}</p>
+                <div class="product-actions">
+                  <a href={`/product/${product.id}`} class="btn btn-primary">View Details</a>
+                  <button class="btn btn-secondary" onclick="document.getElementById('inquiryModal').classList.add('show')">Get Quote</button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Factory Advantage Section -->
+    <section class="factory-advantage">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why Choose Our Factory</h2>
+        </div>
+        <div class="advantage-grid">
+          <div class="advantage-item">
+            <div class="advantage-icon">🏭</div>
+            <h3>Direct Factory</h3>
+            <p>We are a direct factory with 10+ years of experience in curtain production.</p>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">🎨</div>
+            <h3>Customizable</h3>
+            <p>All our curtains can be customized according to your requirements.</p>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">📦</div>
+            <h3>Bulk Purchase</h3>
+            <p>We accept bulk orders with competitive pricing and fast delivery.</p>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">✅</div>
+            <h3>High Quality</h3>
+            <p>We maintain strict quality control to ensure the best products for our customers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inquiry Section -->
+    <section class="inquiry-section">
+      <div class="container">
+        <div class="inquiry-content">
+          <h2>Ready to Place an Order?</h2>
+          <p>Contact us today for custom quotes and bulk pricing. Our team will get back to you within 24 hours.</p>
+          <InquiryForm showModal={false} />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <style>
+    .products-page {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+      height: 50vh;
+      min-height: 350px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      color: white;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 2rem 3rem;
+      border-radius: 8px;
+    }
+
+    .hero-content h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .hero-content p {
+      font-size: 1.25rem;
+      margin: 0;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Section Header */
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .section-header p {
+      font-size: 1.1rem;
+      color: #666;
+      margin: 0;
+    }
+
+    /* Products Section */
+    .products-section {
+      padding: 4rem 0;
+      background-color: #f8f9fa;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    /* Product Card */
+    .product-card {
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Product Image */
+    .product-image {
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+
+    /* Product Info */
+    .product-info {
+      padding: 1.5rem;
+    }
+
+    .product-title {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .product-title a {
+      color: #2c3e50;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .product-title a:hover {
+      color: #3498db;
+    }
+
+    .product-description {
+      color: #666;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    /* Product Actions */
+    .product-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: #3498db;
+      color: white;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      background-color: #2980b9;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: #ecf0f1;
+      color: #2c3e50;
+      flex: 1;
+    }
+
+    .btn-secondary:hover {
+      background-color: #bdc3c7;
+      transform: translateY(-2px);
+    }
+
+    /* Factory Advantage Section */
+    .factory-advantage {
+      padding: 4rem 0;
+      background-color: white;
+    }
+
+    /* Advantage Grid */
+    .advantage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    /* Advantage Item */
+    .advantage-item {
+      text-align: center;
+      padding: 2rem;
+      background-color: #f8f9fa;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .advantage-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .advantage-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .advantage-item h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+
+    .advantage-item p {
+      color: #666;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Inquiry Section */
+    .inquiry-section {
+      padding: 4rem 0;
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+    }
+
+    .inquiry-content h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .inquiry-content p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      /* Hero Section */
+      .hero-section {
+        height: 40vh;
+        min-height: 280px;
+      }
+
+      .hero-content {
+        padding: 1.5rem 2rem;
+      }
+
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .hero-content p {
+        font-size: 1.1rem;
+      }
+
+      /* Section Header */
+      .section-header h2 {
+        font-size: 1.75rem;
+      }
+
+      /* Products Section */
+      .products-section {
+        padding: 3rem 0;
+      }
+
+      /* Products Grid */
+      .products-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      /* Product Actions */
+      .product-actions {
+        flex-direction: column;
+      }
+
+      /* Factory Advantage */
+      .factory-advantage {
+        padding: 3rem 0;
+      }
+
+      /* Advantage Grid */
+      .advantage-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      /* Inquiry Section */
+      .inquiry-section {
+        padding: 3rem 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      /* Hero Content */
+      .hero-content {
+        padding: 1rem 1.5rem;
+      }
+
+      .hero-content h1 {
+        font-size: 1.75rem;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+      }
+
+      /* Container */
+      .container {
+        padding: 0 15px;
+      }
+
+      /* Product Info */
+      .product-info {
+        padding: 1rem;
+      }
+
+      /* Buttons */
+      .btn {
+        padding: 0.625rem 1.25rem;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+
+  <!-- Inquiry Form Modal -->
+  <InquiryForm />
+</Layout>

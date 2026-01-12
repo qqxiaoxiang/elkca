@@ -1,0 +1,55 @@
+---
+import Header from '../components/Header.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+
+const { title = 'Elkca Curtains - 官方网站', description = 'Elkca Curtains是一个10年经验的窗帘生产销售公司，拥有自己的工厂，专业为亚马逊、沃尔玛和梅西百货等公司提供高品质家纺产品。' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/png" href="https://res.cloudinary.com/dfcq7iwma/image/upload/v1768127518/809a2a91-f227-4f96-b5e4-e10a7bab7177_o8t9gz.png" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="keywords" content="窗帘,窗帘生产,窗帘定制,家纺产品,窗帘工厂,Elkca Curtains" />
+		<meta name="author" content="Elkca Curtains" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={Astro.url} />
+		
+		<!-- Google tag (gtag.js) -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-VNZFTMVN76"></script>
+		<script>
+		  window.dataLayer = window.dataLayer || [];
+		  function gtag(){dataLayer.push(arguments);}
+		  gtag('js', new Date());
+		
+		  gtag('config', 'G-VNZFTMVN76');
+		</script>
+	</head>
+	<body>
+		<Header />
+		<slot />
+		<WhatsAppFloat />
+	</body>
+</html>
+
+<style>
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+
+	html,
+	body {
+		margin: 0;
+		width: 100%;
+		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+		color: #333;
+	}
+</style>

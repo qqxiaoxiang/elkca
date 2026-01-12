@@ -1,0 +1,212 @@
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <!-- Logo -->
+      <a href="/" class="logo">
+        <img src="https://res.cloudinary.com/dfcq7iwma/image/upload/v1768127518/e07269dc-a161-4630-8efb-a231acc9e885_cby1lq.png" alt="Brand Logo" />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="/products" class="nav-link">Products</a></li>
+          <li class="nav-item"><a href="/blogs" class="nav-link">Blogs</a></li>
+          <li class="nav-item"><a href="/about" class="nav-link">About Us</a></li>
+          <li class="nav-item"><a href="/contact" class="nav-link">Contact Us</a></li>
+          <li class="nav-item"><a href="/custom" class="nav-link">Custom</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button class="mobile-menu-btn" aria-label="Toggle menu" onclick="toggleMobileMenu()">
+        <span class="menu-icon"></span>
+        <span class="menu-icon"></span>
+        <span class="menu-icon"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul class="mobile-nav-list">
+      <li class="mobile-nav-item"><a href="/" class="mobile-nav-link">Home</a></li>
+      <li class="mobile-nav-item"><a href="/products" class="mobile-nav-link">Products</a></li>
+      <li class="mobile-nav-item"><a href="/blogs" class="mobile-nav-link">Blogs</a></li>
+      <li class="mobile-nav-item"><a href="/about" class="mobile-nav-link">About Us</a></li>
+      <li class="mobile-nav-item"><a href="/contact" class="mobile-nav-link">Contact Us</a></li>
+      <li class="mobile-nav-item"><a href="/custom" class="mobile-nav-link">Custom</a></li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  function toggleMobileMenu() {
+    const mobileNav = document.getElementById('mobileNav');
+    mobileNav.classList.toggle('active');
+  }
+</script>
+
+<style>
+  .header {
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+  }
+
+  .logo {
+    display: inline-block;
+  }
+
+  .logo img {
+    height: 50px;
+    width: auto;
+    display: block;
+  }
+
+  /* Desktop Navigation */
+  .nav {
+    display: flex;
+  }
+
+  .nav-list {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-link {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 16px;
+    transition: color 0.3s ease;
+    padding: 8px 0;
+  }
+
+  .nav-link:hover {
+    color: #007bff;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #007bff;
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  /* Mobile Menu Button */
+  .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001;
+  }
+
+  .menu-icon {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    margin: 5px 0;
+    transition: all 0.3s ease;
+  }
+
+  /* Mobile Navigation */
+  .mobile-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .mobile-nav.active {
+    display: block;
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .mobile-nav-item {
+    border-bottom: 1px solid #eee;
+  }
+
+  .mobile-nav-link {
+    display: block;
+    text-decoration: none;
+    color: #333;
+    padding: 15px 20px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+  }
+
+  .mobile-nav-link:hover {
+    background-color: #f5f5f5;
+    color: #007bff;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .nav {
+      display: none;
+    }
+
+    .mobile-menu-btn {
+      display: block;
+    }
+
+    .logo img {
+      height: 40px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .container {
+      padding: 0 15px;
+    }
+
+    .header-content {
+      padding: 12px 0;
+    }
+
+    .nav-link {
+      font-size: 15px;
+    }
+  }
+</style>

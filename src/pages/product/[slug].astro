@@ -1,0 +1,622 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import InquiryForm from '../../components/InquiryForm.astro';
+
+// Product data - must be defined before getStaticPaths
+export const products = [
+  {
+    id: 'vertical-polyester-plain',
+    title: 'Vertical Polyester Plain Window Curtains',
+    image: 'https://s.alicdn.com/@sc04/kf/H315c6a4c1c1242ecb129b44beb213932P.jpg?avif=close&webp=close',
+    description: 'Wholesale Factory Vertical Polyester Plain Window Curtains, perfect for home and commercial use.',
+    features: ['Polyester material', 'Plain design', 'Vertical style', 'Customizable sizes'],
+    details: {
+      material: '100% Polyester',
+      style: 'Vertical Plain',
+      usage: 'Home, Office, Hotel, Commercial',
+      customization: 'Available in various sizes, colors, and designs',
+      production: 'Factory direct, bulk orders welcome',
+      certification: 'ISO 9001, OEKO-TEX Standard 100'
+    }
+  },
+  {
+    id: 'solid-plain-manual',
+    title: '2024 Hot Selling Solid Plain Manual Curtains',
+    image: 'https://s.alicdn.com/@sc04/kf/He7b021c2d34345e6b345655ba9db7b80I.jpg?avif=close&webp=close',
+    description: '2024 Hot Selling Solid Plain Manual Curtains, available in various colors and sizes.',
+    features: ['Solid plain design', 'Manual operation', 'Multiple colors', 'Durable fabric'],
+    details: {
+      material: '100% Polyester',
+      style: 'Solid Plain',
+      usage: 'Living Room, Bedroom, Dining Room',
+      customization: 'Custom sizes and colors available',
+      production: 'Bulk production capacity',
+      certification: 'ISO 9001'
+    }
+  },
+  {
+    id: 'easy-install-simple',
+    title: 'Wholesale Easy Install Simple Plain 100% Polyester Curtains',
+    image: 'https://s.alicdn.com/@sc04/kf/H397d78bd26c14c06868ecaeafd94b3afV.jpg?avif=close&webp=close',
+    description: 'Easy to install simple plain curtains made from 100% polyester, ideal for modern homes.',
+    features: ['100% polyester', 'Easy installation', 'Simple design', 'Machine washable'],
+    details: {
+      material: '100% Polyester',
+      style: 'Simple Plain',
+      usage: 'Modern Home, Apartment, Office',
+      customization: 'Customizable sizes and colors',
+      production: 'Factory direct supply',
+      certification: 'OEKO-TEX Standard 100'
+    }
+  },
+  {
+    id: 'high-quality-home',
+    title: 'Diverse Styles of High-Quality Home Curtains',
+    image: 'https://s.alicdn.com/@sc04/kf/H239e4efb2b4d43ebbe135d65294b4b541.jpg?avif=close&webp=close',
+    description: 'High-quality home curtains in diverse styles, perfect for any interior design.',
+    features: ['Diverse styles', 'High-quality material', 'Customizable', 'Energy efficient'],
+    details: {
+      material: 'Premium Polyester',
+      style: 'Various Styles',
+      usage: 'Home, Hotel, Office',
+      customization: 'Custom designs and sizes',
+      production: 'Bulk manufacturing',
+      certification: 'ISO 9001, OEKO-TEX'
+    }
+  },
+  {
+    id: 'modern-yellow-elk',
+    title: 'Modern Yellow Elk Stripe Printing Style Curtains',
+    image: 'https://s.alicdn.com/@sc04/kf/H4b5b6eba45404bc89cc4edba6556e8ddb.jpg?avif=close&webp=close',
+    description: 'Modern yellow elk stripe printing style curtains, adding a touch of elegance to any room.',
+    features: ['Stripe printing', 'Yellow elk design', 'Modern style', 'Soft texture'],
+    details: {
+      material: 'Polyester Blend',
+      style: 'Modern Stripe Print',
+      usage: 'Living Room, Bedroom, Kids Room',
+      customization: 'Custom sizes and designs',
+      production: 'Factory direct',
+      certification: 'OEKO-TEX Standard 100'
+    }
+  },
+  {
+    id: 'new-design-living-room',
+    title: 'New Design Curtains Modern Living Room',
+    image: 'https://s.alicdn.com/@sc04/kf/Heff5f26cfe8e46fbb9fb7fa26ca8e456j.png?avif=close&webp=close',
+    description: 'New design modern living room curtains, combining style and functionality.',
+    features: ['Modern design', 'Living room suitable', 'Light control', 'Privacy protection'],
+    details: {
+      material: 'Premium Polyester',
+      style: 'Modern Design',
+      usage: 'Living Room, Office, Commercial Space',
+      customization: 'Custom sizes and colors',
+      production: 'Bulk orders accepted',
+      certification: 'ISO 9001'
+    }
+  },
+  {
+    id: 'grommet-hotel-bedroom',
+    title: 'Wholesale Grommet Hotel Bedroom Living Room Curtains',
+    image: 'https://s.alicdn.com/@sc04/kf/Haf9e402f6f94456ab34e4733db063cb0F.jpg?avif=close&webp=close',
+    description: 'Wholesale grommet curtains ideal for hotels, bedrooms, and living rooms.',
+    features: ['Grommet top', 'Hotel quality', 'Versatile use', 'Noise reduction'],
+    details: {
+      material: '100% Polyester',
+      style: 'Grommet Top',
+      usage: 'Hotel, Bedroom, Living Room',
+      customization: 'Custom sizes and colors',
+      production: 'Bulk production',
+      certification: 'OEKO-TEX Standard 100'
+    }
+  }
+];
+
+// Generate static paths for each product - must be defined after products array
+export function getStaticPaths() {
+  return products.map(product => ({
+    params: { slug: product.id },
+  }));
+}
+
+// Get the slug from params
+const { slug } = Astro.params;
+
+// Find the product with matching id
+const product = products.find(p => p.id === slug);
+
+// If product not found, redirect to 404
+if (!product) {
+  return Astro.redirect('/404', 302);
+}
+---
+
+<Layout title={`${product.title} - Elkca Curtains`} description={product.description}>
+  <main class="product-detail-page">
+    <!-- Product Header Section -->
+    <section class="product-header">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="/">Home</a> &gt; 
+          <a href="/products">Products</a> &gt; 
+          <span>{product.title}</span>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Product Details Section -->
+    <section class="product-details">
+      <div class="container">
+        <div class="product-content">
+          <!-- Product Image -->
+          <div class="product-image-container">
+            <img 
+              src={product.image} 
+              alt={product.title} 
+              class="product-image" 
+            />
+          </div>
+
+          <!-- Product Info -->
+          <div class="product-info">
+            <h1 class="product-title">{product.title}</h1>
+            <p class="product-description">{product.description}</p>
+
+            <!-- Product Features -->
+            <div class="product-features">
+              <h2>Key Features</h2>
+              <ul class="features-list">
+                {product.features.map((feature, index) => (
+                  <li key={index} class="feature-item">{feature}</li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Product Actions -->
+            <div class="product-actions">
+              <button 
+                class="btn btn-primary" 
+                onclick="document.getElementById('inquiryModal').classList.add('show')"
+              >
+                Get Quote
+              </button>
+              <a href="/products" class="btn btn-secondary">
+                View All Products
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Specifications Section -->
+    <section class="product-specifications">
+      <div class="container">
+        <div class="section-header">
+          <h2>Product Specifications</h2>
+        </div>
+
+        <div class="specifications-grid">
+          {Object.entries(product.details).map(([key, value]) => (
+            <div class="specification-item" key={key}>
+              <strong>{key.charAt(0).toUpperCase() + key.slice(1)}:</strong>
+              <span>{value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Factory Advantage Section -->
+    <section class="factory-advantage">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why Choose Our Factory</h2>
+        </div>
+        <div class="advantage-grid">
+          <div class="advantage-item">
+            <div class="advantage-icon">🏭</div>
+            <h3>Direct Factory</h3>
+            <p>We are a direct factory with 10+ years of experience in curtain production.</p>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">🎨</div>
+            <h3>Customizable</h3>
+            <p>All our curtains can be customized according to your requirements.</p>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">📦</div>
+            <h3>Bulk Purchase</h3>
+            <p>We accept bulk orders with competitive pricing and fast delivery.</p>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">✅</div>
+            <h3>High Quality</h3>
+            <p>We maintain strict quality control to ensure the best products for our customers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inquiry Section -->
+    <section class="inquiry-section">
+      <div class="container">
+        <div class="inquiry-content">
+          <h2>Ready to Place an Order?</h2>
+          <p>Contact us today for custom quotes and bulk pricing. Our team will get back to you within 24 hours.</p>
+          <button 
+            class="btn btn-primary btn-large" 
+            onclick="document.getElementById('inquiryModal').classList.add('show')"
+          >
+            Get Quote Now
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Inquiry Form Modal -->
+  <InquiryForm />
+
+  <style>
+    .product-detail-page {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* Breadcrumb */
+    .product-header {
+      background-color: #f8f9fa;
+      padding: 1rem 0;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .breadcrumb a {
+      color: #3498db;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: #2980b9;
+      text-decoration: underline;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Product Details Section */
+    .product-details {
+      padding: 4rem 0;
+      background-color: white;
+    }
+
+    .product-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* Product Image */
+    .product-image-container {
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      background-color: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    .product-image-container:hover .product-image {
+      transform: scale(1.05);
+    }
+
+    /* Product Info */
+    .product-info {
+      padding: 1rem;
+    }
+
+    .product-title {
+      font-size: 2.25rem;
+      color: #2c3e50;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .product-description {
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    /* Product Features */
+    .product-features {
+      margin-bottom: 2rem;
+    }
+
+    .product-features h2 {
+      font-size: 1.5rem;
+      color: #2c3e50;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .features-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .feature-item {
+      padding: 0.75rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      color: #555;
+    }
+
+    .feature-item::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #27ae60;
+      font-weight: bold;
+    }
+
+    /* Product Actions */
+    .product-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.875rem 1.75rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: #3498db;
+      color: white;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      background-color: #2980b9;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: #ecf0f1;
+      color: #2c3e50;
+      flex: 1;
+    }
+
+    .btn-secondary:hover {
+      background-color: #bdc3c7;
+      transform: translateY(-2px);
+    }
+
+    .btn-large {
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+    }
+
+    /* Product Specifications */
+    .product-specifications {
+      padding: 4rem 0;
+      background-color: #f8f9fa;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .specifications-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .specification-item {
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .specification-item strong {
+      color: #2c3e50;
+      font-weight: 600;
+    }
+
+    .specification-item span {
+      color: #666;
+    }
+
+    /* Factory Advantage Section */
+    .factory-advantage {
+      padding: 4rem 0;
+      background-color: white;
+    }
+
+    /* Advantage Grid */
+    .advantage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    /* Advantage Item */
+    .advantage-item {
+      text-align: center;
+      padding: 2rem;
+      background-color: #f8f9fa;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .advantage-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .advantage-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .advantage-item h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+
+    .advantage-item p {
+      color: #666;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Inquiry Section */
+    .inquiry-section {
+      padding: 4rem 0;
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+    }
+
+    .inquiry-content h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .inquiry-content p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      /* Product Details */
+      .product-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .product-title {
+        font-size: 1.75rem;
+      }
+
+      /* Product Actions */
+      .product-actions {
+        flex-direction: column;
+      }
+
+      /* Specifications Grid */
+      .specifications-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      /* Advantage Grid */
+      .advantage-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      /* Inquiry Section */
+      .inquiry-section {
+        padding: 3rem 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      /* Container */
+      .container {
+        padding: 0 15px;
+      }
+
+      /* Product Details */
+      .product-details {
+        padding: 2rem 0;
+      }
+
+      .product-title {
+        font-size: 1.5rem;
+      }
+
+      .product-description {
+        font-size: 1rem;
+      }
+
+      /* Product Specifications */
+      .product-specifications {
+        padding: 2rem 0;
+      }
+
+      .section-header h2 {
+        font-size: 1.75rem;
+      }
+
+      /* Factory Advantage */
+      .factory-advantage {
+        padding: 2rem 0;
+      }
+
+      /* Buttons */
+      .btn {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</Layout>
