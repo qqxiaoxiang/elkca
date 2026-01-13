@@ -4,6 +4,6 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://www.example.com', // Replace with your actual site URL
+  site: 'https://elkca.com',
   integrations: [sitemap()],
 });
